@@ -1,0 +1,95 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix provone: <http://purl.dataone.org/provone/2015/01/15/ontology#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix tmpl: <http://openprovenance.org/tmpl#> .
+@prefix var: <http://openprovenance.org/var#> .
+@prefix vargen: <http://openprovenance.org/vargen#> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix ipcc: <https://https://www.ipcc.ch/data/#>.
+
+var:IPCCFigureProv {
+ 
+
+    var:SoftwareService a prov:Agent, 
+    prov:SoftwareAgent, ipcc:Jupyter ;
+        rdfs:label "JupyterLab" ;
+        prov:actedOnBehalfOf var:user ;
+        prov:wasInfluencedBy var:libs ;
+        prov:wasInfluencedBy var:systemId ;
+        dcterms:description var:description ;
+        prov:atLocation var:system.
+
+ var:systemId a prov:Entity,
+            prov:Plan ;
+        rdfs:label "JupyterLabContainer WG1";
+        dcterms:identifier var:doi;
+        prov:atLocation var:systemLocation .
+
+
+ var:figureCollectionId a prov:Collection,
+            prov:Entity ;
+        prov:hadMember var:figureId ;
+        dcterms:identifier var:doi ;
+        prov:wasGeneratedBy var:runVisProgram .
+
+ var:figureDataCollectionId a prov:Collection,
+            prov:Entity ;
+        dcterms:identifier var:doi ;
+        prov:hadMember var:figureDataId.
+        
+ var:lib a prov:Entity ;
+        rdfs:label var:libname ;
+        dcterms:description var:libversion .
+
+ var:libs a prov:Collection,
+            prov:Entity ;
+    prov:hadMember var:lib .
+   
+
+    var:figureDataId a provone:Data,
+            prov:Entity, ipcc:FigureData ;
+        rdfs:label var:figureDataId ;
+        prov:value var:filename ;
+        dcterms:identifier var:doi.
+        
+
+    var:figureId a provone:Visualization,
+            prov:Entity, ipcc:Figure ;
+        rdfs:label "WG1 Figure 7.2" ;
+        tmpl:linked var:figurePrev ;
+        dcterms:identifier var:doi ;
+        dcterms:description var:version;
+        prov:value var:filename ;
+        prov:wasDerivedFrom var:figurePrev ;
+        prov:wasDerivedFrom var:figureDataId .
+
+
+    var:user a prov:Agent, prov:Person ;
+        vcard:uid var:orcid .
+
+    var:runVisProgram a provone:Execution,
+            prov:Activity ;
+        prov:type ipcc:playNotebook;
+        tmpl:endTime var:endTime ;
+        tmpl:startTime var:startTime ;
+        prov:qualifiedAssociation _:N4,
+            _:N8 ;
+        prov:used var:figureDataCollectionId .
+
+    var:programId a prov:Entity,
+            prov:Plan ;
+        prov:type ipcc:Notebook ;
+        rdfs:label var:name ;
+        dcterms:identifier var:doi ;
+        prov:atLocation var:repositoryUrl .
+
+    _:N4 a prov:Association ;
+        prov:agent var:user ;
+        prov:hadPlan var:programId .
+
+    _:N8 a prov:Association ;
+        prov:agent var:SoftwareService ;
+        prov:hadPlan var:programId .
+}
+

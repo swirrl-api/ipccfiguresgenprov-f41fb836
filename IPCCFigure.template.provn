@@ -1,0 +1,65 @@
+document
+  prefix brick <https://brickschema.org/schema/Brick#>
+  prefix csvw <http://www.w3.org/ns/csvw#>
+  prefix dc <http://purl.org/dc/elements/1.1/>
+  prefix dcat <http://www.w3.org/ns/dcat#>
+  prefix dcmitype <http://purl.org/dc/dcmitype/>
+  prefix dcterms <http://purl.org/dc/terms/>
+  prefix dcam <http://purl.org/dc/dcam/>
+  prefix doap <http://usefulinc.com/ns/doap#>
+  prefix foaf <http://xmlns.com/foaf/0.1/>
+  prefix geo <http://www.opengis.net/ont/geosparql#>
+  prefix odrl <http://www.w3.org/ns/odrl/2/>
+  prefix org <http://www.w3.org/ns/org#>
+  prefix prof <http://www.w3.org/ns/dx/prof/>
+  prefix qb <http://purl.org/linked-data/cube#>
+  prefix schema <https://schema.org/>
+  prefix sh <http://www.w3.org/ns/shacl#>
+  prefix skos <http://www.w3.org/2004/02/skos/core#>
+  prefix sosa <http://www.w3.org/ns/sosa/>
+  prefix ssn <http://www.w3.org/ns/ssn/>
+  prefix time <http://www.w3.org/2006/time#>
+  prefix vann <http://purl.org/vocab/vann/>
+  prefix void <http://rdfs.org/ns/void#>
+  prefix wgs <https://www.w3.org/2003/01/geo/wgs84_pos#>
+  prefix owl <http://www.w3.org/2002/07/owl#>
+  prefix rdf <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+  prefix rdfs <http://www.w3.org/2000/01/rdf-schema#>
+  prefix xml <http://www.w3.org/XML/1998/namespace>
+  prefix provone <http://purl.dataone.org/provone/2015/01/15/ontology#>
+  prefix tmpl <http://openprovenance.org/tmpl#>
+  prefix var <http://openprovenance.org/var#>
+  prefix vargen <http://openprovenance.org/vargen#>
+  prefix vcard <http://www.w3.org/2006/vcard/ns#>
+  prefix ipcc <https://https://www.ipcc.ch/data/#>
+  
+  bundle var:IPCCFigureProv
+    prefix ipcc <https://https://www.ipcc.ch/data/#>
+    prefix var <http://openprovenance.org/var#>
+    prefix provone <http://purl.dataone.org/provone/2015/01/15/ontology#>
+    
+    wasDerivedFrom(var:figureId, var:figureDataId, -, -, -)
+    actedOnBehalfOf(var:SoftwareService, var:user, -)
+    wasInfluencedBy(var:SoftwareService, var:systemId)
+    hadMember(var:figureDataCollectionId, var:figureDataId)
+    used(var:runVisProgram, var:figureDataCollectionId, -)
+    wasInfluencedBy(var:SoftwareService, var:libs)
+    hadMember(var:figureCollectionId, var:figureId)
+    wasDerivedFrom(var:figureId, var:figurePrev, -, -, -)
+    hadMember(var:libs, var:lib)
+    wasGeneratedBy(var:figureCollectionId, var:runVisProgram, -)
+    agent(var:SoftwareService, [prov:type='prov:SoftwareAgent', prov:type='ipcc:Jupyter', dcterms:description='var:description', prov:location='var:system', prov:label="JupyterLab"])
+    agent(var:user, [prov:type='prov:Person', vcard:uid='var:orcid'])
+    entity(var:systemId, [prov:type='prov:Plan', prov:location='var:systemLocation', prov:label="JupyterLabContainer WG1", dcterms:identifier='var:doi'])
+    entity(var:figureCollectionId, [prov:type='prov:Collection', dcterms:identifier='var:doi'])
+    entity(var:figureDataCollectionId, [prov:type='prov:Collection', dcterms:identifier='var:doi'])
+    entity(var:lib, [dcterms:description='var:libversion', prov:label='var:libname'])
+    entity(var:libs, [prov:type='prov:Collection'])
+    entity(var:figureDataId, [prov:type='provone:Data', prov:type='ipcc:FigureData', prov:label='var:figureDataId', dcterms:identifier='var:doi', prov:value='var:filename'])
+    entity(var:figureId, [prov:type='provone:Visualization', prov:type='ipcc:Figure', tmpl:linked='var:figurePrev', prov:value='var:filename', dcterms:identifier='var:doi', prov:label="WG1 Figure 7.2", dcterms:description='var:version'])
+    entity(var:programId, [prov:type='ipcc:Notebook', prov:type='prov:Plan', prov:label='var:name', prov:location='var:repositoryUrl', dcterms:identifier='var:doi'])
+    activity(var:runVisProgram, -, -, [prov:type='ipcc:playNotebook', prov:type='provone:Execution', tmpl:endTime='var:endTime', tmpl:startTime='var:startTime'])
+    wasAssociatedWith(var:runVisProgram, var:user, var:programId)
+    wasAssociatedWith(var:runVisProgram, var:SoftwareService, var:programId)
+  endBundle
+endDocument
